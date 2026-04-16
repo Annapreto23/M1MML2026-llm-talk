@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <title>LLMs - MML M1</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reset.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reveal.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/theme/black.min.css" id="theme">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/plugin/highlight/monokai.min.css">
+
+    <style>
+
+        .reveal .block {
+            background-color: #191919;
+            margin-left: 10px;
+            margin-right: 10px;
+            text-align: left;
+            padding-bottom: 0.1em;
+            font-size: 0.8em;
+            border-radius: 5px;
+        }
+
+        .reveal .block-title {
+            background-color: #333333;
+            padding: 8px 35px 8px 14px;
+            color: #FFAA7F;
+            font-weight: bold;
+            border-top-left-radius: 5px;
+            border-top-right-radius: 5px;
+        }
+
+        .reveal .block-content {
+            padding: 15px 35px 15px 14px;
+        }
+
+        .reveal .slide-title {
+            border-left: 5px solid white;
+            text-align: left;
+            margin-left: 20px;
+            padding-left: 20px;
+            text-transform: none;
+            font-size: 1.5em;
+            margin-bottom: 40px;
+        }
+
+        .reveal .alert {
+            color: #FFAA7F;
+            font-weight: bold;
+        }
+
+        .reveal .inverted {
+            filter: invert(100%);
+            background-color: #000;
+        }
+
+        /* Helpers de Layout (Flexbox) */
+        .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .container.top {
+            align-items: flex-start;
+        }
+
+        .col {
+            flex: 1;
+            padding: 0 15px;
+        }
+
+        .placeholder {
+            border: 2px dashed #FFAA7F;
+            padding: 20px;
+            color: #FFAA7F;
+            font-style: italic;
+            font-size: 0.85em;
+            background: rgba(255, 170, 127, 0.05);
+            margin-top: 20px;
+        }
+
+        .reveal ul {
+            margin-top: 10px;
+        }
+
+        .reveal li {
+            margin-bottom: 15px;
+            font-size: 0.9em;
+        }
+
+        .reveal pre {
+            width: 100%;
+            font-size: 0.55em;
+            box-shadow: none;
+            border: 1px solid #333;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="reveal">
+        <div class="slides">
+
+            <section data-background-image="">
+                <div class="container">
+                    <div style="border-radius: 20px; background-color:rgba(0, 0, 0, 0.6); padding: 40px; width: 100%;">
+                        <h1 style="text-transform: none; color: #FFAA7F; font-size: 2em; margin-bottom: 20px;">Les Large
+                            Language Models (LLMs)</h1>
+                        <h2 style="text-transform: none; font-size: 1.2em;">UE Modélisation
+                            et Machine learning - M1 Physique UPC</h2>
+                    </div>
+                </div>
+
+                <hr style="margin: 40px 0;">
+
+                <div class="container">
+                    <div class="col" align="left" style="margin-left: 20px;">
+                        <h3>Anna Preto</h3>
+                        <p>Doctorante groupe Cosmo (APC)
+                        <p>Ingénieure Machine Learning (Mews Labs)</p>
+                    </div>
+                    <div class="col">
+                        <div class="placeholder border-0" style="text-align: center; border: 0;">
+                            <img data-src="logo_mews.png" height="100" />
+                            <img data-src="logo_apc_0.png" height="100" />
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h3 class="slide-title">Qui suis-je ?</h3>
+                <div class="container top">
+                    <div class="col">
+                        <div class="block">
+                            <div class="block-title">Mon objectif : l'Astrophysique</div>
+                            <div class="block-content">
+                                <ul>
+                                    <li><b>Master 1 de Physique Fondamentale</b> (Université Paris Cité).</li>
+                                    <br>
+                                    <li class="alert">💡 C'est en étant assise <b>exactement à votre place</b> dans
+                                        cette UE de Machine Learning qu'a eu lieu le déclic !</li>
+                                    <br>
+                                    <li><b>Master 2 en Astrophysique</b> (Observatoire de Paris) avec pour but une thèse
+                                        à la croisée de l'Astro et du ML.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="block fragment fade-up">
+                            <div class="block-title">De l'Industrie à la Recherche</div>
+                            <div class="block-content">
+                                <ul>
+                                    <li><b>Ingénierie :</b> Un an en entreprise (<i>Mews Labs</i>) pour approfondir le
+                                        ML. Je me suis spécialisée sur les <b>LLMs</b>
+                                        <br>
+                                    <li><b>Aujourd'hui :</b> Depuis novembre dernier, je suis en
+                                        <b>thèse</b> au labo APC sur du deblending de galaxies.
+                                    </li>
+                                    <br>
+                                    <li>Ce doctorat est financé par mon entreprise (CIFRE) donc je continue à y
+                                        travailler (sur les LLMs)</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="inverted" data-background="#000">
+                <h2>Avant que je vous déroule ma présetation...</h2>
+                <p>Petit test de température ! A votre avis, pourquoi est-ce que je vous parle de LLM en cours de
+                    Modélisation et Machine Learning ? Quel est le lien entre ce que vous avez vu en cours et les LLMs ?
+                </p>
+            </section>
+
+            <section>
+                <section>
+                    <h3 class="slide-title">Un LLM, c'est quoi ?</h3>
+                    <div class="container top">
+                        <div class="col">
+                            <ul>
+                                <li class="fragment fade-up"> <b class="alert">Large</b> : Des dizaines de milliards de
+                                    paramètres en mémoire.</li>
+                                <br>
+                                <li class="fragment fade-up"> <b class="alert">Données</b> : Entraîné sur presque tout
+                                    le texte d'Internet.</li>
+                                <br>
+                                <li class="fragment fade-up"> <b class="alert">Contexte</b> : Traite tout l'historique
+                                    d'une conversation avant de répondre.</li>
+                            </ul>
+                        </div>
+                        <div class="col">
+                            <div class="block fragment fade-up">
+                                <div class="block-title">Sur le principe : un réseau de neurones qui prédit le mot
+                                    suivant</div>
+                                <div class="block-content" style="text-align: center; padding: 30px;">
+                                    "Le chat boit du <b class="alert">...</b>"
+                                    <br><br>
+                                    <div style="text-align: left; display: inline-block;">
+                                        <li>lait (95%)</li>
+                                        <li>sirop (4%)</li>
+                                        <li>pétrole (1%)</li>
+                                    </div>
+                                    <br><br>
+                                    <small>Le réseau ne fait que calculer la probabilité du mot suivant.</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </section>
+
+            <section class="inverted" data-background="#000">
+                <h2>Sous le capot</h2>
+                <p>Du Deep Learning au Transformer</p>
+            </section>
+
+            <section>
+                <section>
+                    <h3 class="slide-title">Le lien avec le Deep Learning</h3>
+                    <p align="left">Un LLM est un <b class="alert">Réseau de Neurones Artificiels profond</b>.</p>
+                    <div class="container">
+                        <div class="col" style="flex: 1.2;">
+                            <div class="block">
+                                <div class="block-title">Le Neurone</div>
+                                <div class="block-content">
+                                    Une opération mathématique : multiplications et additions matricielles +
+                                    fonction d'activation.
+                                </div>
+                            </div>
+                            <br>
+                            <div class="block fragment fade-up">
+                                <div class="block-title">Les Paramètres (Les Poids)</div>
+                                <div class="block-content">
+                                    Les fameux "100 Milliards" de paramètres. Ce sont les poids des liaisons ($W_{ij}$)
+                                    qu'on ajuste via la
+                                    backpropagation.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col" style="text-align: center;">
+                            <div class="fragment fade-up">
+                                <svg width="100%" height="250" viewBox="0 0 300 250">
+                                    <circle cx="50" cy="50" r="18" fill="#191919" stroke="#fff" stroke-width="2" />
+                                    <circle cx="50" cy="125" r="18" fill="#191919" stroke="#fff" stroke-width="2" />
+                                    <circle cx="50" cy="200" r="18" fill="#191919" stroke="#fff" stroke-width="2" />
+
+                                    <circle cx="150" cy="85" r="18" fill="#191919" stroke="#fff" stroke-width="2" />
+                                    <circle cx="150" cy="165" r="18" fill="#191919" stroke="#fff" stroke-width="2" />
+
+                                    <circle cx="250" cy="125" r="18" fill="#191919" stroke="#fff" stroke-width="2" />
+
+                                    <g stroke="#666" stroke-width="1.5">
+                                        <line x1="68" y1="56" x2="132" y2="79" stroke="#FFAA7F" stroke-width="4" />
+                                        <line x1="68" y1="58" x2="132" y2="157" />
+                                        <line x1="68" y1="120" x2="132" y2="90" />
+                                        <line x1="68" y1="130" x2="132" y2="160" />
+                                        <line x1="68" y1="192" x2="132" y2="93" />
+                                        <line x1="68" y1="194" x2="132" y2="171" />
+
+                                        <line x1="168" y1="92" x2="232" y2="118" />
+                                        <line x1="168" y1="158" x2="232" y2="132" />
+                                    </g>
+
+                                    <text x="50" y="20" fill="#fff" font-size="12" text-anchor="middle">Input</text>
+                                    <text x="150" y="20" fill="#fff" font-size="12" text-anchor="middle">Couches
+                                        cachées</text>
+                                    <text x="250" y="20" fill="#fff" font-size="12" text-anchor="middle">Output</text>
+
+                                    <text x="100" y="55" fill="#FFAA7F" font-size="16" font-weight="bold">W<tspan dy="5"
+                                            font-size="11">ij</tspan></text>
+                                </svg>
+                                <p style="font-size: 0.8em; color: #FFAA7F; margin-top: 0px; font-weight: bold;">
+                                    $y_j = \sigma\left(\sum_{i} W_{ij} \cdot x_i + b_j\right)$
+                                </p>
+                                <ul
+                                    style="font-size: 0.65em; color: #ccc; margin-top: 5px; text-align: left; line-height: 1.3;">
+                                    <li><b>$i$ et $j$</b> : Index du neurone émetteur ($i$) et neurone récepteur ($j$).
+                                    </li>
+                                    <li><b>$x_i$</b> : Signal en entrée provenant de $i$ (l'information du mot).</li>
+                                    <li><b>$W_{ij}$ / $b_j$</b> : Poids connectant $i$ vers $j$, et biais du neurone
+                                        $j$.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section>
+                    <h3 class="slide-title">1. Tokenisation (Le Dictionnaire)</h3>
+                    <div class="container top" style="justify-content: center;">
+                        <div class="col" style="flex: 0.8;">
+                            <div class="block">
+                                <div class="block-title">De la lettre à l'index</div>
+                                <div class="block-content" style="font-size: 0.9em; text-align: center;">
+                                    <p>Un modèle ne lit pas de lettres. Le <i>Tokenizer</i> découpe la phrase en
+                                        sous-mots (les Tokens), et donne à chacun son numéro d'index (ID) exclusif au
+                                        sein de son dictionnaire interne.</p>
+                                    <br>
+                                    <p align="center"
+                                        style="margin:10px 0; color: #FFAA7F; font-weight:bold; font-size: 1.2em;">
+                                        "J'étudie
+                                        le ML"</p>
+                                    <p align="center" style="margin:5px 0; font-size: 2em;">$\downdownarrows$</p>
+                                    <p align="center" style="margin:5px 0; font-size: 1.2em;">["J", "'étud", "ie", "le",
+                                        "ML"]</p>
+                                    <p align="center" style="margin:5px 0; font-size: 2em;">$\downdownarrows$</p>
+                                    <code
+                                        style="display:block; text-align:center; font-size: 1.25em;">IDs: [45, 8934, 12, 9812, 345]</code>
+                                    <br>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section>
+                    <h3 class="slide-title">2. L'Embedding
+                    </h3>
+                    <div class="container top">
+                        <div class="col" style="flex: 1.2;">
+                            <div class="block">
+                                <div class="block-title">La projection géométrique</div>
+                                <div class="block-content" style="font-size: 0.9em;">
+                                    <p>L'ID n'est qu'un numéro. La couche d'Embedding <b>projette chaque token ID</b>
+                                        vers un vecteur de coordonnées unique (~4096 dimensions) pour y <b>apprendre la
+                                            structure profonde du langage</b>.</p>
+                                    <p style="margin-top: 15px; color:#ccc;">Deux façons d'obtenir la matrice
+                                        d'embedding
+                                        : soit en modèle pré-entrainé (word2vec, GloVe, FastText) soit en end-to-end
+                                        dans le transformeur.
+                                    </p>
+                                    <br>
+                                    <p align="center" style="margin:10px 0; font-size: 1.1em;"><b class="alert">V(Roi) -
+                                            V(Homme) + V(Femme) ≈ V(Reine)</b></p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col" style="text-align: center; flex: 0.8;">
+                            <div class="placeholder border-0"
+                                style="margin-top:0; height: 100%; display: flex; align-items: center; justify-content: center; border: 2px dashed #FFAA7F;">
+                                <p style="font-size: 0.8em;">
+                                    <img src="embedding_example.png" alt="" style="width: 100%; height: 100%;">
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section>
+                    <h3 class="slide-title">2. L'Embedding</h3>
+                    <div class="container top">
+                        <div class="col" style="flex: 1.2;">
+                            <div class="block">
+                                <div class="block-title">La projection géométrique</div>
+                                <div class="block-content" style="font-size: 0.9em;">
+                                    <p>Chaque modèle a son propre espace vectoriel.</p>
+                                    <img src="embedding_models.png" alt="" style="width: 100%; height: 100%;">
+                                    <br>
+                                    <p style="margin-top: 15px; color:#ccc;">Les modèles d'embedding font partie des
+                                        LLMs
+                                        (ce sont les premières couches). Mais on peut décider d'extraire juste ces
+                                        couches pour utiliser le modèle d'embedding pour d'autres tâches.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section>
+                    <h3 class="slide-title">Les Embeddings "Standalone"</h3>
+                    <p style="text-align: left; margin-bottom: 5px; margin-left:20px; color:#ccc; font-size: 0.6em;">
+                        Pourquoi extraire uniquement ces couches vectorielles ?</p>
+                    <div class="container top" style="gap: 10px;">
+                        <div class="col">
+                            <div class="block">
+                                <div class="block-title" style="font-size: 0.75em;">1. RAG & Moteurs Sémantiques</div>
+                                <div class="block-content" style="font-size: 0.68em;">
+                                    On transforme des paragraphes entiers (via <i>Pooling</i>) en vecteurs. La
+                                    <b>Similarité Cosinus</b> permet de chercher par le sens (NLP) dans des millions de
+                                    documents.
+                                </div>
+                            </div>
+                            <div class="block fragment fade-up" style="margin-top: 10px;">
+                                <div class="block-title" style="font-size: 0.75em;">2. Classification Zero-Shot</div>
+                                <div class="block-content" style="font-size: 0.68em;">
+                                    Classifier des textes en mesurant purement la proximité géométrique de l'embedding
+                                    du texte vis-à-vis de l'embedding du nom de la catégorie (ex: Sport, Politique).
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="block fragment fade-up">
+                                <div class="block-title" style="font-size: 0.75em;">3. Clustering de données</div>
+                                <div class="block-content" style="font-size: 0.68em;">
+                                    On projette 100k textes dans l'espace. En y appliquant des algorithmes (<b>K-Means,
+                                        HDBSCAN</b>), on découvre automatiquement les thématiques par densité locale.
+                                </div>
+                            </div>
+                            <div class="block fragment fade-up" style="margin-top: 10px;">
+                                <div class="block-title" style="font-size: 0.75em;">4. Détection d'anomalies</div>
+                                <div class="block-content" style="font-size: 0.68em;">
+                                    Tout échantillon dont le vecteur tombe dans une zone isolée et aberrante de l'espace
+                                    est facilement discriminé statistiquement (Outliers).
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+
+
+                <section>
+                    <h3 class="slide-title" style="margin-bottom: 5px;">L'impasse d'avant 2017 : Le goulot</h3>
+                    <p align="left" style="margin-left: 20px; font-size: 0.7em; margin-bottom: 5px;">Pour comprendre le
+                        sens ou prédire la suite, il faut <b>tout le contexte</b>. <br>L'ère des <b class="alert">RNN /
+                            LSTM</b> (Réseaux Séquentiels) échouait :</p>
+
+                    <div class="container top" style="gap: 5px;">
+                        <div class="col" style="flex: 1.1;">
+                            <ul style="font-size: 0.7em; margin-bottom: 5px;">
+                                <li class="fragment fade-up"> <b>Traitement Linéaire :</b> Un mot à la fois. Le signal
+                                    disparaît vite.</li>
+                                <li class="fragment fade-up" style="margin-top: 3px;"> <b>Le Goulot (Bottleneck) :</b>
+                                    Toute l'histoire doit tenir dans un seul vecteur.</li>
+                            </ul>
+                            <div class="block fragment fade-up" style="border: 1px solid #ef4444; margin-top: 0px;">
+                                <div class="block-title"
+                                    style="background-color: #ef4444; color: white; font-size: 0.65em; padding: 2px 10px;">
+                                    Catastrophe matérielle</div>
+                                <div class="block-content" style="font-size: 0.55em;">
+                                    Impossible de paralléliser. Les GPUs dorment pendant qu'on lit le texte mot à mot.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col" style="flex: 0.9; text-align: center;">
+                            <div class="fragment fade-up">
+                                <svg width="100%" height="140" viewBox="0 0 300 160">
+                                    <g fill="#191919" stroke="#fff" stroke-width="2">
+                                        <rect x="20" y="60" width="35" height="25" rx="3" />
+                                        <rect x="75" y="60" width="35" height="25" rx="3" />
+                                        <rect x="130" y="60" width="35" height="25" rx="3" />
+                                        <text x="185" y="78" fill="#fff" font-size="18">...</text>
+                                        <rect x="220" y="60" width="35" height="25" rx="3" />
+                                    </g>
+                                    <path d="M55 72 L75 72" stroke="#FFAA7F" stroke-width="2.5"
+                                        marker-end="url(#arn)" />
+                                    <path d="M110 72 L130 72" stroke="#FFAA7F" stroke-width="2.5" opacity="0.6" />
+                                    <path d="M165 72 L220 72" stroke="#FFAA7F" stroke-width="2.5" opacity="0.3" />
+                                    <text x="35" y="50" fill="#ccc" font-size="9">Mot 1</text>
+                                    <text x="235" y="50" fill="#ccc" font-size="9">Mot N</text>
+                                    <text x="130" y="125" fill="#ef4444" font-size="12" text-anchor="middle"
+                                        font-weight="bold">Oubli progressif du signal</text>
+                                    <defs>
+                                        <marker id="arn" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3"
+                                            markerHeight="3" orient="auto">
+                                            <path d="M 0 0 L 10 5 L 0 10 z" fill="#FFAA7F" />
+                                        </marker>
+                                    </defs>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section>
+                    <h3 class="slide-title" style="margin-bottom: 5px;">La révolution Transformer</h3>
+                    <p align="left" style="margin-left: 20px; font-size: 0.75em; margin-bottom: 5px;">L'idée :
+                        <b>Supprimer le goulot.</b> Chaque mot se connecte à TOUS les autres :
+                    </p>
+                    <div class="container top" style="gap: 10px;">
+                        <div class="col" style="flex: 1;">
+                            <ul style="font-size: 0.75em; margin-bottom: 5px;">
+                                <li class="fragment fade-up"> <b class="alert">Parallélisation Totale</b> : On traite la
+                                    phrase comme une <b>matrice unique</b> instantanément.</li>
+                                <li class="fragment fade-up" style="margin-top: 5px;"> <b
+                                        class="alert">Self-Attention</b> : Chaque mot "vote" pour l'importance des
+                                    autres.</li>
+                            </ul>
+                            <div class="block fragment fade-up" style="margin-top: 0px;">
+                                <div class="block-title" style="font-size: 0.7em; padding: 2px 10px;">Attention is All
+                                    You Need (2017)</div>
+                                <div class="block-content" style="font-size: 0.6em;">
+                                    Permet des relations à longue distance sans perte d'information.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col" style="flex: 1; text-align: center;">
+                            <div class="fragment fade-up">
+                                <svg width="100%" height="150" viewBox="0 0 300 180" style="margin-top: -10px;">
+                                    <g fill="#191919" stroke="#fff" stroke-width="2">
+                                        <circle cx="50" cy="140" r="12" />
+                                        <circle cx="110" cy="140" r="12" />
+                                        <circle cx="170" cy="140" r="12" />
+                                        <circle cx="250" cy="140" r="12" />
+                                    </g>
+                                    <g stroke="#FFAA7F" stroke-width="1" opacity="0.4">
+                                        <line x1="50" y1="140" x2="110" y2="140" />
+                                        <line x1="50" y1="140" x2="170" y2="140" />
+                                        <line x1="50" y1="140" x2="250" y2="140" />
+                                        <line x1="110" y1="140" x2="170" y2="140" />
+                                        <line x1="110" y1="140" x2="250" y2="140" />
+                                        <line x1="170" y1="140" x2="250" y2="140" />
+                                        <path d="M50 130 Q 150 40 250 130" fill="none" stroke="#FFAA7F" stroke-width="2"
+                                            opacity="0.8" />
+                                    </g>
+                                    <text x="150" y="170" fill="#FFAA7F" font-size="11" text-anchor="middle"
+                                        font-weight="bold">Tout le contexte, tout le temps.</text>
+                                    <text x="50" y="160" fill="#ccc" font-size="9" text-anchor="middle">Mot 1</text>
+                                    <text x="250" y="160" fill="#ccc" font-size="9" text-anchor="middle">Mot N</text>
+                                </svg>
+                                <p style="font-size: 0.55em; color: #aaa; margin-top: -12px;">Chaque token scrute
+                                    dynamiquement ses voisins.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section>
+                    <h3 class="slide-title">Le Scaled Dot-Product Attention</h3>
+                    <div class="container top" style="margin-top: 5px;">
+                        <div class="col" style="flex: 1.2;">
+                            <div class="block">
+                                <div class="block-title">La formulation mathématique</div>
+                                <div class="block-content" style="font-size: 1.1em; text-align: center; padding: 20px;">
+                                    $$ \text{Attention}(Q, K, V) = \text{softmax}\left(\frac{QK^T}{\sqrt{d_k}}\right)V
+                                    $$
+                                </div>
+                            </div>
+                            <div class="block fragment fade-up" style="margin-top: 10px;">
+                                <div class="block-title">Les Matrices de projection</div>
+                                <div class="block-content" style="font-size: 0.65em;">
+                                    <p align="left">Chaque mot $x_i$ est projeté dans 3 espaces par des poids appris :
+                                    </p>
+                                    <p align="center">$\mathbf{q}_i = \mathbf{x}_i W_Q, \quad \mathbf{k}_i =
+                                        \mathbf{x}_i W_K, \quad \mathbf{v}_i = \mathbf{x}_i W_V$</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col" style="flex: 0.8; font-size: 0.7em;">
+                            <ul style="margin-left: 10px;">
+                                <li class="fragment fade-up"><b>$QK^T$ :</b> Corrélation (produit scalaire).</li>
+                                <li class="fragment fade-up" style="margin-top: 8px;"><b>Scaling :</b> Stabilité des
+                                    gradients.</li>
+                                <li class="fragment fade-up" style="margin-top: 8px;"><b>Softmax :</b> Normalisation en
+                                    probas.</li>
+                                <li class="fragment fade-up" style="margin-top: 8px;"><b>Sortie :</b> Tenseur
+                                    contextualisé.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <p style="font-size: 0.55em; color: #888; margin-top: 10px;">* $N$ tokens en parallèle $\implies$
+                        Multiplication matricielle ultra-optimisée sur GPU.</p>
+                </section>
+
+                <section>
+                    <h3 class="slide-title">Pas à pas : "Le chat dort"</h3>
+                    <p align="left" style="font-size: 0.8em; color: #ccc;">Étape 1 : Projection des tokens</p>
+                    <div class="container top" style="margin-top: 10px;">
+                        <table style="font-size: 0.6em; width: 100%; border-collapse: collapse;">
+                            <tr style="background-color: #333;">
+                                <th>Token</th>
+                                <th>Input $X$</th>
+                                <th style="color: #FFAA7F;">Query $Q$</th>
+                                <th style="color: #666;">Key $K$</th>
+                                <th style="color: #ccc;">Value $V$</th>
+                            </tr>
+                            <tr>
+                                <td><b>[Le]</b></td>
+                                <td>[0.1, -0.2...]</td>
+                                <td style="color: #FFAA7F;">[q_le]</td>
+                                <td style="color: #666;">[k_le]</td>
+                                <td style="color: #ccc;">[v_le]</td>
+                            </tr>
+                            <tr>
+                                <td><b>[chat]</b></td>
+                                <td>[0.5, 0.8...]</td>
+                                <td style="color: #FFAA7F; border: 2px solid #FFAA7F;">[q_chat]</td>
+                                <td style="color: #666;">[k_chat]</td>
+                                <td style="color: #ccc;">[v_chat]</td>
+                            </tr>
+                            <tr>
+                                <td><b>[dort]</b></td>
+                                <td>[-0.3, 0.4...]</td>
+                                <td style="color: #FFAA7F;">[q_dort]</td>
+                                <td style="color: #666;">[k_dort]</td>
+                                <td style="color: #ccc;">[v_dort]</td>
+                            </tr>
+                        </table>
+                    </div>
+                    <p class="fragment fade-up" style="font-size: 0.7em; margin-top: 20px;">Le mot <b
+                            style="color: #FFAA7F;">[chat]</b> lance sa requête (Query) : <br><i>"Qui est mon sujet /
+                            mon action ?"</i></p>
+                </section>
+
+                <section>
+                    <h3 class="slide-title">Pas à pas : L'Affinité ($Q \cdot K$)</h3>
+                    <p align="left" style="font-size: 0.8em; color: #ccc;">Étape 2 : Le mot [chat] scrute les clés
+                        (Keys)</p>
+                    <div class="container" style="margin-top: 20px;">
+                        <div class="col" style="flex: 1;">
+                            <p style="font-size: 0.7em;">Scores bruts pour <b>[chat]</b> :</p>
+                            <ul style="font-size: 0.65em;">
+                                <li>$Q_{\text{chat}} \cdot K_{\text{le}} = 2.1$</li>
+                                <li class="alert">$Q_{\text{chat}} \cdot K_{\text{chat}} = 9.5$ (Lui-même)</li>
+                                <li style="color: #FFAA7F;">$Q_{\text{chat}} \cdot K_{\text{dort}} = 8.2$ (Sémantique
+                                    forte)</li>
+                            </ul>
+                        </div>
+                        <div class="col" style="flex: 1;">
+                            <div class="block">
+                                <div class="block-title">Softmax (Weights)</div>
+                                <div class="block-content" style="font-size: 0.8em; text-align: center;">
+                                    <p>$\mathbf{\alpha}_{Le} \approx 0.05$</p>
+                                    <p>$\mathbf{\alpha}_{Chat} \approx 0.60$</p>
+                                    <p class="alert">$\mathbf{\alpha}_{Dort} \approx 0.35$</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <p style="font-size: 0.6em; margin-top: 10px;">Le mot [chat] décide d'accorder 35% de son attention
+                        au mot [dort].</p>
+                </section>
+
+                <section>
+                    <h3 class="slide-title">Pas à pas : La Sortie</h3>
+                    <p align="left" style="font-size: 0.8em; color: #ccc;">Étape 3 : Création du vecteur enrichi</p>
+                    <div class="block" style="margin-top: 10px;">
+                        <div class="block-content" style="font-size: 1.1em; text-align: center;">
+                            $\text{Out}_{\text{chat}} = 0.05 \mathbf{V}_{\text{le}} + 0.60 \mathbf{V}_{\text{chat}} +
+                            0.35 \mathbf{V}_{\text{dort}}$
+                        </div>
+                    </div>
+                    <div class="container" style="margin-top: 15px;">
+                        <div class="col" style="font-size: 0.7em;">
+                            <b>Identité initiale :</b><br>
+                            [chat] = mammifère, poilu...
+                        </div>
+                        <div class="col" style="font-size: 1.2em; flex: 0.2;">
+                            $\rightarrow$
+                        </div>
+                        <div class="col" style="font-size: 0.7em; color: #FFAA7F;">
+                            <b>Identité finale :</b><br>
+                            [chat] = mammifère <b>qui dort</b>.
+                        </div>
+                    </div>
+                </section>
+
+                <section>
+                    <h3 class="slide-title">Synthèse : L'Architecture Globale</h3>
+                    <div class="container" style="align-items: center; margin-top: -10px;">
+                        <div class="col" style="flex: 0.8;">
+                            <svg width="100%" height="450" viewBox="0 0 200 450">
+                                <defs>
+                                    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="0" refY="3.5"
+                                        orient="auto">
+                                        <polygon points="0 0, 10 3.5, 0 7" fill="#888" />
+                                    </marker>
+                                </defs>
+
+                                <rect x="30" y="400" width="140" height="30" rx="4" fill="#191919" stroke="#666" />
+                                <text x="100" y="419" fill="#fff" font-size="8" text-anchor="middle">1. Input IDs
+                                    (Tokenizer)</text>
+
+                                <rect x="30" y="350" width="140" height="30" rx="4" fill="#191919" stroke="#FFAA7F"
+                                    stroke-width="1.5" />
+                                <text x="100" y="369" fill="#fff" font-size="8" text-anchor="middle">2. Embeddings +
+                                    Position</text>
+
+                                <g id="transformer_stack">
+                                    <rect x="25" y="195" width="150" height="130" rx="10" fill="none" stroke="#666"
+                                        stroke-width="1" stroke-dasharray="4,4" />
+                                    <text x="100" y="190" fill="#aaa" font-size="7" text-anchor="middle"
+                                        font-style="italic">x30 à x80 blocs empilés</text>
+
+                                    <rect x="35" y="275" width="130" height="32" rx="3" fill="#333" stroke="#ef4444" />
+                                    <text x="100" y="295" fill="#fff" font-size="7"
+                                        text-anchor="middle">Self-Attention</text>
+
+                                    <rect x="35" y="215" width="130" height="32" rx="3" fill="#333" stroke="#FFAA7F" />
+                                    <text x="100" y="235" fill="#fff" font-size="7" text-anchor="middle">Réseau Dense
+                                        (FFN)</text>
+                                </g>
+
+                                <rect x="30" y="125" width="140" height="30" rx="4" fill="#191919" stroke="#fff" />
+                                <text x="100" y="145" fill="#fff" font-size="8" text-anchor="middle">3. LM Head
+                                    (Linear)</text>
+
+                                <path d="M100,125 L100,85" stroke="#ef4444" stroke-width="2"
+                                    marker-end="url(#arrowhead)" />
+                                <text x="100" y="65" fill="#ef4444" font-size="10" text-anchor="middle"
+                                    font-weight="bold">Proba du Mot Suivant</text>
+
+                                <line x1="100" y1="400" x2="100" y2="380" stroke="#888" stroke-width="1.5" />
+                                <line x1="100" y1="350" x2="100" y2="325" stroke="#888" stroke-width="1.5" />
+                                <line x1="100" y1="195" x2="100" y2="155" stroke="#888" stroke-width="1.5" />
+                            </svg>
+                        </div>
+                        <div class="col" style="flex: 1.2;">
+                            <div class="block">
+                                <div class="block-title">Synthèse de la propagation</div>
+                                <div class="block-content" style="font-size: 0.72em;">
+                                    <ul>
+                                        <li class="fragment fade-up"><b>L'Entrée :</b> Les mots sont projetés dans un
+                                            espace à 4-12k dimensions. C'est le <b class="alert">contexte initial</b>.
+                                        </li>
+                                        <li class="fragment fade-up" style="margin-top: 10px;"><b>Le Corps :</b> On
+                                            empile des dizaines de blocs Transformer.
+                                            <ul>
+                                                <li>L'<b>Attention</b> mélange les vecteurs pour créer du sens
+                                                    contextuel.</li>
+                                                <li>Le <b>FFN</b> agit comme une mémoire sémantique massive.</li>
+                                            </ul>
+                                        </li>
+                                        <li class="fragment fade-up" style="margin-top: 10px;"><b>La Sortie :</b> Une
+                                            projection finale vers tout le dictionnaire (~100k mots). Le mot le plus
+                                            probable est choisi par <b class="alert">Softmax</b>.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="block fragment fade-left" style="margin-top: 15px; border-color: #888;">
+                                <div class="block-content" style="font-size: 0.62em; font-style: italic; color: #aaa;">
+                                    L'architecture Transformer calcule des corrélations globales instantanées, là où
+                                    les RNN s'essoufflaient sur la mémoire à long terme.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </section>
+
+            <section>
+                <h3 class="slide-title">L'achitecture Transformer : au-delà de la génération de texte
+                </h3>
+                <p style="font-size: 0.8em; color: #ccc;" align="left">Grâce à l'architecture Transformer, on peut
+                    aligner n'importe quel signal.</p>
+                <div class="container" style="margin-top: 20px;">
+                    <div class="col" style="flex: 0.8;">
+                        <div class="placeholder"
+                            style="height: 300px; display: flex; align-items: center; justify-content: center; border: 1px solid #333; background: #111;">
+                            <img src="clipping.png" style="max-height: 100%; border-radius: 5px;">
+                        </div>
+                    </div>
+
+                    <div class="col" style="flex: 1.2;">
+                        <div class="block">
+                            <div class="block-title">CLIP (OpenAI, 2021)</div>
+                            <div class="block-content" style="font-size: 0.75em;">
+                                <p>On entraîne deux <b class="alert">Encoders Transformer</b> en parallèle : un pour les
+                                    images (ViT), un pour le texte pour créer des embeddings alignés.</p>
+                                <p style="margin-top: 10px;"><b>Conséquence :</b> ça permet de labelliser des images
+                                    pour d'autres tâches.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="block fragment fade-left" style="margin-top: 15px; border-color: #888;">
+                            <div class="block-content" style="font-size: 0.62em; font-style: italic; color: #aaa;">
+                                Le Transformer ne se limite pas aux mots : il permet d'aligner les
+                                concepts de n'importe quelle modalité.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h3 class="slide-title">Application : AstroCLIP</h3>
+                <div class="container top" style="margin-top: 20px;">
+                    <div class="col" style="flex: 1;">
+                        <div class="placeholder"
+                            style="height: 300px; display: flex; align-items: center; justify-content: center; border: 1px solid #333; background: #111; position: relative;">
+                            <img src="astroclip.png" style="max-height: 100%; border-radius: 5px;">
+
+                            <div style="position: absolute; bottom: 10px; right: 10px; opacity: 0.3;">
+                                <svg width="80" height="80" viewBox="0 0 200 220">
+                                    <circle cx="100" cy="140" r="45" fill="none" stroke="#888" stroke-dasharray="4,4" />
+                                    <path d="M45,60 Q45,140 70,140" stroke="#666" stroke-width="2" fill="none" />
+                                    <path d="M155,60 Q155,140 130,140" stroke="#FFAA7F" stroke-width="2" fill="none" />
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col" style="flex: 1;">
+                        <div class="block">
+                            <div class="block-title">AstroCLIP (PolymathicAI, 2024)</div>
+                            <div class="block-content" style="font-size: 0.72em;">
+                                <ul>
+                                    <li class="fragment fade-up"><b>Goals :</b> Retrouver une galaxie à partir
+                                        de sa signature chimique (spectre) ou faire de la classification etc..</li>
+                                    <li class="fragment fade-up" style="margin-top: 8px;"><b>Physique Latente :</b>
+                                        L'espace commun "apprend" tout seul les propriétés par proximité
+                                        géométrique.</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <p class="fragment fade-up"
+                            style="font-size: 0.75em; margin-top: 15px; text-align: left; color: #FFAA7F; font-style: italic;">
+                            $\implies$ Être à l'interface de deux champs de recherche permet d'innover.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="inverted" data-background="#000">
+                <h2>Les phases d'Entraînement</h2>
+                <p>Du Modèle Brut à l'Assistant Conversationnel</p>
+            </section>
+
+            <section>
+                <section>
+                    <h3 class="slide-title">1. Le Pre-training (Les Modèles "Base")</h3>
+                    <div class="container">
+                        <div class="col">
+                            <ul>
+                                <li><strong>Concept :</strong> Apprentissage auto-supervisé. Il lit des centaines de To
+                                    de Web, pour ajuster les milliards de poids.</li>
+                                <br>
+                                <li><strong>Modèles Open-Source :</strong> <code>Mistral-7B-v0.1</code>,
+                                    <code>LLaMA-3-8B</code> (Prédiction statistique brute).
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="col">
+                            <div class="block fragment">
+                                <div class="block-title">Un Base Model n'est PAS un chatbot</div>
+                                <div class="block-content">
+                                    Prompt: <i>"Donne la recette des crêpes."</i><br><br>
+                                    Réponse Modèle Base : <i>"...Donne la recette des gaufres. Donne le dessert..."</i>
+                                    <br><br>
+                                    $\Longrightarrow$ Il se croit sur un forum, <b class="alert">il ne répond pas à
+                                        l'ordre</b>.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section>
+                    <h3 class="slide-title">2. SFT et L'Alignement (Modèles "Instruct")</h3>
+                    <p align="left">Toute API Utilisateur (ChatGPT, Mistral-Large, Claude) repose sur ces phases :</p>
+                    <br>
+                    <div class="container">
+                        <div class="col">
+                            <div class="block">
+                                <div class="block-title">SFT (Supervised Fine Tuning)</div>
+                                <div class="block-content">
+                                    On fige son comportement en lui apprenant le format:
+                                    <code>[Consigne -> Réponse Experte]</code> via des milliers de datasets spécialisés.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="block fragment">
+                                <div class="block-title">L'Alignement (RLHF / DPO)</div>
+                                <div class="block-content">
+                                    Ajustement par feedback humain ou IA. Il est puni s'il est toxique, récompensé s'il
+                                    est utile.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </section>
+
+            <section class="inverted" data-background="#000">
+                <h2>L'Architecture Agentique</h2>
+                <p>Passer du "Modèle Brut" au "Service Intelligent"</p>
+            </section>
+
+
+            <section>
+                <h3 class="slide-title">Le Modèle seul ne suffit pas</h3>
+                <div class="container top">
+                    <div class="col" style="flex: 0.7;">
+                        <div class="block">
+                            <div class="block-title">"Brillant mais Isolé"</div>
+                            <div class="block-content" style="font-size: 0.75em;">
+                                Un LLM pur est un cerveau déconnecté :
+                                <ul style="margin-top: 10px;">
+                                    <li>Il n'a pas accès à <b>vos fichiers</b>.</li>
+                                    <li>Il ne connaît pas l'<b>Heure actuelle</b>.</li>
+                                    <li>Il a des <b>hallucinations</b>.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col" style="flex: 1.3;">
+                        <div class="block fragment fade-left">
+                            <div class="block-title">L'Ingénierie derrière ChatGPT</div>
+                            <div class="block-content" style="font-size: 0.7em;">
+                                Ce qu'on appelle "IA" aujourd'hui est un assemblage :
+                                <ul style="margin-top: 10px;">
+                                    <li><b>RAG (Retrieval) :</b> Injecter vos documents dans le prompt.</li>
+                                    <li><b>Browsing :</b> Accès au Web en temps réel.</li>
+                                    <li><b>Code Interpreter :</b> Lancer du Python pour ses calculs.</li>
+                                    <li><b>Filtres :</b> Sécurisation des réponses.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <section>
+                    <h3 class="slide-title">Consommer le modèle : Deux mondes</h3>
+                    <p style="font-size: 0.7em; color: #ccc;" align="left">Un modèle est un fichier de plusieurs Go.
+                        Comment l'exploiter ?</p>
+                    <div class="row" style="display: flex; gap: 20px; font-size: 0.55em; margin-top: 10px;">
+                        <div class="col"
+                            style="flex: 1; background: #111; padding: 15px; border-radius: 8px; border: 1px solid #444;">
+                            <h4 style="color: #ef4444;">1. Inférence Locale (Open Source)</h4>
+                            <p>Vous faites tourner les calculs sur <b>vos propres GPUs</b>.</p>
+                            <pre><code class="python" data-trim>
+from transformers import pipeline
+# Charge le modèle en VRAM (GPU)
+pipe = pipeline("text-generation", model="mistralai/Mistral-7B-v0.1")
+res = pipe("La constante de Hubble est...")
+                            </code></pre>
+                            <p style="margin-top: 10px; color: #888;">$\oplus$ Confidentialité totale.<br>$\ominus$
+                                Nécessite un matériel coûteux.</p>
+                        </div>
+                        <div class="col"
+                            style="flex: 1; background: #111; padding: 15px; border-radius: 8px; border: 1px solid #FFAA7F;">
+                            <h4 style="color: #FFAA7F;">2. Cloud API (Passerelle)</h4>
+                            <p>Vous appelez un modèle hébergé (Mistral, OpenAI).</p>
+                            <pre><code class="python" data-trim>
+from mistralai import Mistral
+client = Mistral(api_key="***")
+resp = client.chat.complete(
+    model="mistral-large-latest", 
+    messages=[{"role": "user", "content": "..."}]
+)
+                            </code></pre>
+                            <p style="margin-top: 10px; color: #888;">$\oplus$ Aucun matériel requis, vitesse
+                                extrême.<br>$\ominus$ Données partagées.</p>
+                        </div>
+                    </div>
+                </section>
+                <section class="inverted" data-background="#000">
+                    <h2>Le revers de la médaille</h2>
+                    <p>Garder un esprit d'analyse : ce n'est toujours pas de la magie !</p>
+                </section>
+
+                <section>
+                    <section>
+                        <h3 class="slide-title">Limites Systémiques & Hallucinations</h3>
+
+                        <div class="container top">
+                            <div class="col">
+                                <div class="block">
+                                    <div class="block-title">L'Hallucination mathématique</div>
+                                    <div class="block-content">
+                                        Le réseau préférera toujours inventer la fin d'une phrase très probable
+                                        statistiquement plutôt que de choisir le mot "Je ne sais pas" appris lors de son
+                                        RLHF.<br>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col">
+                                <ul style="font-size: 0.72em; line-height: 1.3;">
+                                    <li class="fragment fade-up"> <b class="alert">Désastre Écologique</b> :
+                                        L'entraînement
+                                        des Base Models nécessite des MW d'électricité.</li>
+                                    <li class="fragment fade-up" style="margin-top: 15px;"> <b
+                                            class="alert">L'amplificateur
+                                            de Biais</b> : Internet était la source, l'humanité y a imprimé ses
+                                        stéréotypes.
+                                    </li>
+                                    <li class="fragment fade-up" style="margin-top: 15px;"> <b class="alert">Sensibilité
+                                            Syntaxique</b> : Corrélation formelle vs Raisonnement. Un modèle peut
+                                        proposer d'aller au contrôle technique à pied car c'est à "50m" : la statistique
+                                        écrase la logique physique.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </section>
+
+                </section>
+
+                <section>
+                    <h3 class="slide-title">Conclusion : Ce qu'il faut retenir</h3>
+
+                    <div class="row" style="display: flex; gap: 30px; margin-top: 20px;">
+                        <div class="col" style="flex: 1;">
+                            <div class="block" style="border-radius: 12px; height: 100%;">
+                                <div class="block-title" style="background: #222;">Sous le capot</div>
+                                <div class="block-content" style="font-size: 0.72em;">
+                                    <p>Les LLM ne sont pas "conscients" : ce sont des <b>modèles de probabilités
+                                            conditionnelles</b> ultra-massifs.</p>
+                                    <p style="margin-top: 10px;">Comprendre le mécanisme (Attention, Vecteurs) permet de
+                                        les <b>détourner vers la science</b> (CLIP, AstroCLIP).</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col" style="flex: 1;">
+                            <div class="block" style="border-radius: 12px; height: 100%; border-color: #FFAA7F;">
+                                <div class="block-title" style="background: #222;">Votre Futur</div>
+                                <div class="block-content" style="font-size: 0.72em;">
+                                    <p>Ne soyez pas de simples "Prompt Engineers".</p>
+                                    <p style="margin-top: 10px;">Soyez les <b>architectes</b> qui injectent du savoir
+                </section>
+
+                <section>
+                    <h3 class="slide-title">Merci pour votre écoute.</h3>
+
+                    <div class="container" style="align-items: stretch; margin-top: 30px;">
+                        <div class="col"
+                            style="flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center;">
+                            <div class="block" style="width: 80%; padding: 40px; border-color: #555;">
+                                <h2 style="color: #FFAA7F; margin: 0;">Des questions ?</h2>
+                            </div>
+                        </div>
+
+                        <div class="col" style="flex: 1.2;">
+                            <div
+                                style="background: rgba(255,170,127,0.05); padding: 40px; border-radius: 20px; border: 1px solid rgba(255,170,127,0.3); text-align: left;">
+                                <h2 style="color: #fff; margin-bottom: 5px; font-size: 1.5em;">Anna Preto</h2>
+                                <p
+                                    style="color: #FFAA7F; font-size: 0.7em; margin-bottom: 30px; letter-spacing: 2px; text-transform: uppercase;">
+
+
+                                <div style="font-size: 0.8em; margin-bottom: 25px;">
+                                    <div style="margin-bottom: 15px;">
+                                        <span style="color: #FFAA7F; margin-right: 10px;">🌐</span>
+                                        <a href="https://annapreto.fr/"
+                                            style="color: #fff; text-decoration: none; border-bottom: 1px solid #666;">annapreto.fr</a>
+                                    </div>
+                                    <div style="margin-bottom: 15px;">
+                                        <span style="color: #FFAA7F; margin-right: 10px;">💻</span>
+                                        <a href="https://github.com/Annapreto23"
+                                            style="color: #fff; text-decoration: none; border-bottom: 1px solid #666;">github.com/Annapreto23</a>
+                                    </div>
+                                </div>
+
+                                <div
+                                    style="background: rgba(255,255,255,0.05); padding: 20px; border-radius: 10px; font-size: 0.65em; line-height: 1.6;">
+                                    <div style="margin-bottom: 5px;">
+                                        <span style="color: #888;">Labo :</span> <span
+                                            style="color: #eee;">apreto@apc.in2p3.fr</span>
+                                    </div>
+                                    <div>
+                                        <span style="color: #888;">Mews :</span> <span
+                                            style="color: #eee;">anna.preto@mews-labs.com</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reveal.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/plugin/highlight/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/plugin/math/math.min.js"></script>
+    <script>
+        Reveal.initialize({
+            controls: false,
+            hash: true,
+            progress: true,
+            slideNumber: true,
+            transition: 'slide', 
+            width: 1280,
+            height: 720,
+            margin: 0.1,
+            minScale: 0.2,
+            maxScale: 1.5,
+            math: {
+                mathjax: 'https://cdn.jsdelivr.net/gh/mathjax/mathjax@2.7.8/MathJax.js',
+                config: 'TeX-AMS_HTML-full'
+            },
+            plugins: [RevealHighlight, RevealMath]
+        });
+    </script>
+</body>
+
+</html>
